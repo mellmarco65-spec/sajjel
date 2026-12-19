@@ -1,0 +1,63 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>سَجِّل | SAJJEL</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سَجِّل"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0e1b19">
+<style>
+:root{--bg:#0e1b19;--s:#16282a;--s2:#1f3636;--tx:#eee6d0;--mu:#93a69c;--br:#d2a94b;--rd:#e5604d;--gn:#6fc49a;box-sizing:border-box}
+*{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:17px/1.6 "Geeza Pro","Noto Naskh Arabic",system-ui,sans-serif;touch-action:manipulation}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);display:flex;flex-direction:column}
+header{padding:14px 22px 6px;display:flex;align-items:baseline;gap:12px}header b{font-size:30px;color:var(--br)}header span{color:var(--mu);letter-spacing:.2em;font:14px system-ui}
+main{flex:1;overflow:auto;padding:8px 18px 24px;-webkit-overflow-scrolling:touch}section{display:none;max-width:860px;margin:auto}section.on{display:block}
+nav{display:flex;background:var(--s);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--s2)}nav button{flex:1;background:none;border:0;color:var(--mu);padding:14px 4px;font:inherit;font-size:16px}nav button.on{color:var(--br);box-shadow:inset 0 3px var(--br)}
+button{font:inherit;color:var(--tx)}.btn{background:var(--s2);border:0;border-radius:14px;padding:12px 18px;min-height:48px}.btn.p{background:var(--br);color:#1b1608;font-weight:700}.btn.d{background:#4a2420}.btn:disabled{opacity:.35}.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.c{justify-content:center}
+#tm{font:300 76px/1 system-ui;text-align:center;direction:ltr;margin:18px 0 8px;font-variant-numeric:tabular-nums}
+#mt{height:22px;background:var(--s);border-radius:11px;overflow:hidden;direction:ltr}#mb{height:100%;width:0;background:var(--gn);transition:background .1s}
+#warn{min-height:30px;text-align:center;color:var(--rd);font-weight:700}
+.rb{width:112px;height:112px;border-radius:50%;border:5px solid var(--tx);background:var(--rd);font-size:0}.rb.st{border-radius:26px;width:92px;height:92px;margin:10px}
+.card{background:var(--s);border-radius:16px;padding:14px 16px;margin:10px 0}.card h4{margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.stats div{background:var(--s);border-radius:12px;padding:8px 2px}.stats b{display:block;font-size:24px;color:var(--br)}.stats small{color:var(--mu);font-size:13px}
+#wv{width:100%;height:170px;background:#0a1413;border-radius:14px;direction:ltr;touch-action:none;display:block}
+select,input[type=text]{background:var(--s2);color:var(--tx);border:0;border-radius:12px;padding:10px;font:inherit;max-width:100%}
+.mode{display:block;background:var(--s);border:2px solid transparent;border-radius:14px;padding:12px 14px;margin:8px 0}.mode.on{border-color:var(--br)}.mode small{display:block;color:var(--mu)}
+.cut{border-right:5px solid var(--br)}.cut.low{border-color:var(--rd)}.cut.off{opacity:.55}.cut small{color:var(--mu)}
+.bar{height:8px;background:var(--s2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--br)}
+.mu{color:var(--mu);font-size:15px}.ok{color:var(--gn)}
+</style></head><body>
+<header><b>سَجِّل</b><span>SAJJEL</span></header>
+<main>
+<section id="s-rec" class="on">
+ <div id="tm">00:00</div><div id="mt"><div id="mb"></div></div><div id="warn"></div>
+ <div class="row c"><button class="rb" id="bRec" aria-label="تسجيل">تسجيل</button><button class="btn" id="bPause" hidden>إيقاف مؤقت</button><button class="btn d" id="bStop" hidden>إنهاء</button></div>
+ <div class="card"><h4>الميكروفون</h4><select id="mic"></select><div class="mu" id="stor" style="margin-top:8px"></div></div>
+ <div class="card mu">اقرأ النص. عند الخطأ: اضرب بيدك ضربة واحدة قوية قرب الميكروفون، ثم أعد الجملة كاملة. اترك الشاشة مفتوحة أثناء التسجيل.</div>
+</section>
+<section id="s-ed">
+ <div class="row"><input type="text" id="nm" style="flex:1" aria-label="اسم التسجيل"><button class="btn sm" id="bOrig">حفظ الأصلي WAV</button></div>
+ <div class="stats"><div><b id="n1">0</b><small>أخطاء مكتشفة</small></div><div><b id="n2">0</b><small>سكتات للحذف</small></div><div><b id="n3">0:00</b><small>المدة الأصلية</small></div><div><b id="n4">0:00</b><small>بعد الحذف</small></div></div>
+ <canvas id="wv"></canvas>
+ <div class="row"><button class="btn sm" id="zi">تكبير +</button><button class="btn sm" id="zo">تصغير −</button><button class="btn sm p" id="pO">▶ الأصلي من المؤشر</button><button class="btn sm" id="pE">▶ بعد الحذف</button><button class="btn sm" id="pS">■</button></div>
+ <div class="row"><button class="btn sm" id="mA">بداية حذف هنا</button><button class="btn sm" id="mB">نهاية حذف هنا</button><button class="btn sm" id="tB">قصّ ما قبل المؤشر</button><button class="btn sm" id="tE">قصّ ما بعده</button><button class="btn sm" id="un">↶ تراجع</button></div>
+ <div class="mu" id="hint">المس الموجة لتحديد المؤشر، واسحب للتنقل. الأصلي لا يُمسّ أبداً: كل حذف هنا قابل للإلغاء.</div>
+ <div id="cl"></div>
+ <div class="row c"><button class="btn p" id="go">التالي: معالجة الصوت ←</button></div>
+</section>
+<section id="s-out">
+ <div id="modes"></div>
+ <div class="row c"><button class="btn p" id="bProc">ابدأ المعالجة</button></div>
+ <div class="card" id="pg" hidden><div id="pgt">…</div><div class="bar"><i id="pgb"></i></div></div>
+ <div id="res" hidden>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div><b id="r1">-</b><small>الجهارة (LUFS)</small></div><div><b id="r2">-</b><small>ذروة True Peak (dBTP)</small></div><div><b id="r3">-</b><small>المدة</small></div></div>
+  <div class="row c"><button class="btn" id="aB">قبل المعالجة</button><button class="btn p" id="aA">بعد المعالجة</button><button class="btn sm" id="aS">■</button></div>
+  <div class="mu c" id="ab" style="text-align:center">اضغط للتبديل أثناء الاستماع من نفس الموضع.</div>
+  <div class="card"><h4>التصدير</h4>
+   <div class="row"><button class="btn" data-x="wav">تجهيز WAV (24-bit)</button><button class="btn" data-x="mp3">تجهيز MP3 (320)</button></div>
+   <div class="row" id="xo"></div><div class="mu">بعد التجهيز اضغط «حفظ في الملفات» واختر مكان الحفظ.</div></div>
+ </div>
+</section>
+<section id="s-lib"><div id="lib"></div></section>
+</main>
+<nav><button data-t="rec" class="on">تسجيل</button><button data-t="ed">مراجعة</button><button data-t="out">معالجة</button><button data-t="lib">المكتبة</button></nav>
+<script src="lame.min.js"></script><script src="dsp.js"></script><script src="app.js"></script>
+</body></html>
